@@ -30,7 +30,7 @@ export function parseCommand(lines: string[]): [number, Command] {
       i += offset;
       inner.push(macro);
     } else if (false) { // if fileext == ".ks" && line[0] == '['
-
+      //TODO
     } else {
       inner.push(line);
     }
@@ -68,6 +68,11 @@ export function parseMacro(lines: string[]): [number, Macro] {
     case "play":
     case "draw":
     case "goto":
+    /*
+      FROM SG:Reboot, it seems to be used to give an id to a line
+      (weird because the previous release didn't need it)
+    */
+    case "sub":
       macro.arguments = parseMacroArguments(firstLine);
       break;
 
@@ -100,7 +105,6 @@ export function parseMacro(lines: string[]): [number, Macro] {
 }
 
 export function parseIfElse(lines: string[]): [number, IfMacro | ElseMacro] {
-  //TODO: nested ifs
   const rawMacro = lines[0]!.trim();
   const name = rawMacro.split(" ")[0]!.substring(1) as "if" | "else";
   const args = parseMacroArguments(rawMacro);

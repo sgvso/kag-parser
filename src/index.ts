@@ -1,14 +1,18 @@
+export * from "./consts.ts";
+export * from "./parser.ts";
+export * from "./types.ts";
+
 import { SHIFT_JIS_DECODER } from "./consts";
 import { parseCommand, parseMacro } from "./parser";
 import type { Line } from "./types";
 
-function openScenarioFile(fileName: string) {
-  return Bun.file(`./SGVSO-Data/scenario/${fileName}`).arrayBuffer()
+export function openScenarioFile(fileName: string) {
+  return Bun.file(fileName).arrayBuffer()
     .then(it => SHIFT_JIS_DECODER.decode(it).split("\n"));
 }
 
-async function parseFile() {
-  const _lines = await openScenarioFile(Bun.env["SCENARIO_FILE"] ?? "sg1-1a.txt");
+export async function parseFile(fileName: string) {
+  const _lines = await openScenarioFile(fileName);
   const outputLines: Line[] = [];
   for (let i = 0; i < _lines.length; i++) {
 
@@ -38,7 +42,8 @@ async function parseFile() {
         break;
     }
   }
-  console.log(outputLines);
+  // console.log(outputLines);
+  return outputLines;
 }
 
-parseFile();
+// parseFile(`${Bun.env["SCENARIO_FILE"] ?? "./SGVSO-Data/scenario/sg1-1a.txt"}`);
