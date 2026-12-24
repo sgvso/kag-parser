@@ -73,6 +73,7 @@ export function parseMacro(lines: string[]): [number, Macro] {
       (weird because the previous release didn't need it)
     */
     case "sub":
+    case "maploc":
       macro.arguments = parseMacroArguments(firstLine);
       break;
 
