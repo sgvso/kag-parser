@@ -23,7 +23,7 @@ export function parseCommand(lines: string[]): [number, Command] {
       }
       readingNames = false;
     } else if (!readingNames && firstChar === "*") {
-      return [i - 2, { names, inner }];
+      return [i - 1, { names, inner }];
     }
     if (firstChar === "@") {
       const [offset, macro] = parseMacro(lines.slice(i));
